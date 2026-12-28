@@ -10,6 +10,7 @@ Vendored from https://github.com/sharkiqlibs/sharkiq with fixes for:
   the browser-based PKCE flow used to satisfy Shark's Auth0 captcha.
 - Added ``auth0_refresh_token`` so successful logins can be cached and
   Auth0 can be skipped on subsequent restarts.
+- Added the Skegox cloud backend for newer Shark robot vacuums.
 """
 
 from .ayla_api import AylaApi, get_ayla_api, Auth0Client
@@ -19,8 +20,14 @@ from .exc import (
     SharkIqNotAuthedError,
     SharkIqAuthError,
     SharkIqReadOnlyPropertyError,
+    SkegoxApiError,
+    SkegoxAuthError,
+    SkegoxAuthRequiresVerificationError,
+    SkegoxAuthLockedError,
 )
 from .sharkiq import OperatingModes, PowerModes, Properties, SharkIqVacuum
+from .skegox_api import SkegoxApi
+from .skegox_auth import SkegoxAuthManager, AuthTokens
+from .skegox_device import SkegoxDevice
 
-__version__ = "1.5.1+pkce"
-
+__version__ = "1.5.1+pkce+skegox"

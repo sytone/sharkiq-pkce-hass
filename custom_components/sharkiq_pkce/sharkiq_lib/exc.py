@@ -31,3 +31,19 @@ class SharkIqNotAuthedError(SharkIqError):
 class SharkIqReadOnlyPropertyError(SharkIqError):
     """Tried to set a read-only property"""
     pass
+
+
+class SkegoxApiError(SharkIqError):
+    """Skegox API request failure."""
+
+
+class SkegoxAuthError(SharkIqError):
+    """Authentication failure with the Skegox/Auth0 API."""
+
+
+class SkegoxAuthRequiresVerificationError(SkegoxAuthError):
+    """Auth0 requires additional verification (MFA, CAPTCHA, etc.)."""
+
+
+class SkegoxAuthLockedError(SkegoxAuthError):
+    """Account locked or rate-limited - do not retry."""

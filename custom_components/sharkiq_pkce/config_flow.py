@@ -121,24 +121,9 @@ class SharkIqPkceConfigFlow(ConfigFlow, domain=DOMAIN):
             self._user_input = dict(user_input)
             self._api = _make_api(self.hass, user_input)
 
-            try:
-                await _try_password_grant(self._api)
-            except SharkIqAuthError as err:
-                if self._api.requires_interactive_login:
-                    LOGGER.info(
-                        "Auth0 wants interactive verification -- switching to PKCE step"
-                    )
-                    return await self.async_step_pkce()
-                LOGGER.error("Shark IQ auth error: %s", err)
-                errors["base"] = "invalid_auth"
-            except (TimeoutError, aiohttp.ClientError) as err:
-                LOGGER.error("Shark IQ network error: %s", err)
-                errors["base"] = "cannot_connect"
-            except Exception:  # noqa: BLE001
-                LOGGER.exception("Unexpected Shark IQ auth error")
-                errors["base"] = "unknown"
-            else:
-                return await self._async_finish_entry(self._user_input, self._api)
+            # Go straight to browser sign-in. This avoids Auth0 password
+            # verification failures and account lockouts.
+            return await self.async_step_pkce()
 
         return self.async_show_form(
             step_id="user", data_schema=USER_SCHEMA, errors=errors
